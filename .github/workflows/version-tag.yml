@@ -1,0 +1,38 @@
+name: Tag versions
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+concurrency:
+  group: version-tag
+  cancel-in-progress: false
+
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Tag versions that have no tag yet
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          create_tag() {
+            local tag="$1"
+            if gh api "repos/${GITHUB_REPOSITORY}/git/ref/tags/${tag}" --silent 2>/dev/null; then
+              echo "${tag} already exists"
+              return
+            fi
+            gh api "repos/${GITHUB_REPOSITORY}/git/refs" \
+              -f ref="refs/tags/${tag}" \
+              -f sha="${GITHUB_SHA}" \
+              --silent
+            echo "Created ${tag} at ${GITHUB_SHA}"
+          }
+
+          create_tag "kshelf-v$(yq '.version' plugins/kshelf/apm.yml)"
+          create_tag "kubosho-skills-v$(yq '.version' apm.yml)"
