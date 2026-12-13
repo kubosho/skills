@@ -1,11 +1,12 @@
 name: kubosho-skills
-version: 2.6.0
+version: 3.0.0
 description: kubosho's Claude Code skills
 author:
   name: kubosho
 license: MIT
 
 marketplace:
+  description: kubosho's skill collections, including kshelf for everyday development
   owner:
     name: kubosho
     url: https://github.com/kubosho
@@ -17,33 +18,8 @@ marketplace:
     codex:
       path: .agents/plugins/marketplace.json
   packages:
-    - name: anti-slop-code
-      source: ./plugins/anti-slop-code
-      description: Write intentional, minimal, context-aware code that avoids generic AI-generated patterns
-      version: 3.1.0
-      category: productivity
-    - name: anti-slop-comment
-      source: ./plugins/anti-slop-comment
-      description: Write only code comments that carry information the code and tests cannot
+    - name: kshelf
+      source: ./plugins/kshelf
+      description: "kubosho's skills for everyday development"
       version: 1.0.0
-      category: productivity
-    - name: baseline
-      source: ./plugins/baseline
-      description: Check Baseline status of web features using the Web Platform Status API
-      version: 2.1.1
-      category: development
-    - name: devnavi
-      source: ./plugins/devnavi
-      description: "Pair-programming learning support for code you write yourself: start, get unstuck, review, and wrap up"
-      version: 1.0.0
-      category: development
-    - name: spec-driven-development
-      source: ./plugins/spec-driven-development
-      description: "Run spec-driven development: author a spec, implement one task identified by AC-N, and check the diff against it"
-      version: 1.1.1
-      category: development
-    - name: test-principles
-      source: ./plugins/test-principles
-      description: Principles for writing high-quality automated tests, based on Kent Beck, Kent C. Dodds, and t-wada
-      version: 2.1.3
       category: development

@@ -26,8 +26,6 @@ jobs:
         run: |
           apm --version | grep -Fq 'version 0.28.0 '
           apm pack --check-versions --dry-run
-          for plugin in anti-slop-code anti-slop-comment baseline devnavi spec-driven-development test-principles; do
-            (cd "plugins/$plugin" && apm pack --dry-run --verbose)
-          done
+          (cd plugins/kshelf && apm pack --dry-run --verbose)
       - name: Check generated marketplaces
         run: apm pack --check-clean --dry-run
