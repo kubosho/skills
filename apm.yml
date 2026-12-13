@@ -6,6 +6,7 @@ author:
 license: MIT
 
 marketplace:
+  description: kubosho's skill collections, including kshelf for everyday development
   owner:
     name: kubosho
     url: https://github.com/kubosho
