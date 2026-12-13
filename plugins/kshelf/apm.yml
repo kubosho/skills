@@ -1,5 +1,5 @@
 name: kshelf
-version: 1.0.0
+version: 1.1.0
 description: "kubosho's skills for everyday development"
 author:
   name: kubosho
@@ -12,6 +12,8 @@ includes:
   - skills/devnavi-stuck/SKILL.md
   - skills/devnavi-review/SKILL.md
   - skills/devnavi-wrapup/SKILL.md
+  - skills/rebuild-commits/SKILL.md
+  - skills/rebuild-commits/check-rebuild.sh
   - skills/spec-driven-development/SKILL.md
   - skills/spec-authoring/SKILL.md
   - skills/spec-authoring/_template.md
