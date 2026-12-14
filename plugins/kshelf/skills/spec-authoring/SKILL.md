@@ -6,7 +6,7 @@ argument-hint: "<goal, rough plan, docs/specs/spec-file.md, or GitHub Issue URL>
 
 Ask the user where the spec lives before writing.
 
-Follow [spec-driven-development](../spec-driven-development/SKILL.md).
+Follow the spec-driven-development skill.
 
 For new specs, use `_template.md` in the same directory as this SKILL.md as the definition of the document structure. If it is unavailable, report that instead of inventing one.
 

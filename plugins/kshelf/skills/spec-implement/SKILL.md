@@ -6,7 +6,7 @@ argument-hint: "<docs/specs/spec-file.md or GitHub Issue URL> [AC-N]"
 
 Implement exactly one task from the given spec.
 
-Follow [spec-driven-development](../spec-driven-development/SKILL.md).
+Follow the spec-driven-development skill.
 
 If no spec location is provided, ask for it.
 

@@ -6,7 +6,7 @@ argument-hint: "<docs/specs/spec-file.md or GitHub Issue URL>"
 
 If no spec path is provided, ask for it.
 
-Follow [spec-driven-development](../spec-driven-development/SKILL.md).
+Follow the spec-driven-development skill.
 
 Identify the target task and gather the applicable requirements.
 
