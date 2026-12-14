@@ -1,6 +1,6 @@
 ---
 name: rebuild-commits
-description: Rebuild a branch's commits as if the final change had been planned from the start, so no commit adds code that a later commit rewrites or removes. Use this when the user asks to clean up, reorganize, or rebuild commit history before review, or says 「コミットを整理して」「コミット履歴を作り直して」「途中経過のコミットをまとめて」「最初からこの変更にするつもりだったようにコミットを組み直して」, and when an agent's work left trial-and-error commits on a branch.
+description: Rebuild a branch's commits as if the final changes were planned from the start, ensuring no commit introduces code that a later one modifies or removes. Use this when asked to clean up commit history before review, or to eliminate an agent's trial-and-error commits.
 argument-hint: "[base revision, default: trunk]"
 ---
 
