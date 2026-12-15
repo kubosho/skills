@@ -1,0 +1,28 @@
+name: Check README skill table
+
+on:
+  pull_request:
+    paths:
+      - README.md
+      - plugins/kshelf/skills/**
+      - .github/workflows/readme-skills.yml
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Check that README lists every kshelf skill
+        run: |
+          missing=0
+          for dir in plugins/kshelf/skills/*/; do
+            name=$(basename "$dir")
+            if ! grep -Fq "\`$name\`" README.md; then
+              echo "::error file=README.md::$name is missing from the kshelf table"
+              missing=1
+            fi
+          done
+          exit "$missing"
