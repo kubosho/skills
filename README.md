@@ -12,6 +12,7 @@ A [Claude Code plugin marketplace](https://code.claude.com/docs/en/plugin-market
 | `anti-slop-comment` | Write only code comments that carry information the code and tests cannot |
 | `baseline` | Check Baseline status of web features via Web Platform Status API |
 | `devnavi-init`, `devnavi-stuck`, `devnavi-review`, `devnavi-wrapup` | Pair-programming learning support for code you write yourself: start, get unstuck, review, and wrap up |
+| `rebuild-commits` | Rebuild a branch's commits from the net diff so no commit adds code that a later commit rewrites or removes |
 | `spec-driven-development`, `spec-authoring`, `spec-implement`, `spec-implementation-check` | Run spec-driven development: author a spec, implement one task identified by AC-N, and check the diff against it |
 | `test-principles` | Principles for writing high-quality automated tests, based on Kent Beck, Kent C. Dodds, and t-wada |
 
