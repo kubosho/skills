@@ -1,0 +1,45 @@
+name: Check kshelf version bump
+
+on:
+  pull_request:
+    types:
+      - opened
+      - synchronize
+      - reopened
+      - edited
+    paths:
+      - plugins/kshelf/**
+      - .github/workflows/version-bump.yml
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 2
+      - name: Check that a kshelf change raises its version
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          docs_title='^docs(\([^)]*\))?:'
+          if [[ "$TITLE" =~ $docs_title ]]; then
+            echo "docs: changes ship with the next release"
+            exit 0
+          fi
+          # HEAD is the pull request's merge commit, so HEAD^1 is the base branch.
+          if git diff --quiet HEAD^1 HEAD -- plugins/kshelf; then
+            echo "kshelf is unchanged"
+            exit 0
+          fi
+          base="$(git show HEAD^1:plugins/kshelf/apm.yml | yq '.version')"
+          head="$(yq '.version' plugins/kshelf/apm.yml)"
+          highest="$(printf '%s\n' "$base" "$head" | sort -V | tail -n 1)"
+          if [[ "$head" == "$base" || "$head" != "$highest" ]]; then
+            echo "::error file=plugins/kshelf/apm.yml::kshelf changed but its version is ${head} (base: ${base}). Run: bump-my-version bump <major|minor|patch>. If the change does not affect behavior, title the pull request docs: instead."
+            exit 1
+          fi
+          echo "kshelf ${base} -> ${head}"
