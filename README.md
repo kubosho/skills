@@ -9,7 +9,7 @@ A [Claude Code plugin marketplace](https://code.claude.com/docs/en/plugin-market
 | Skills | Description |
 |--------|-------------|
 | `anti-slop-code` | Write intentional, minimal code that avoids generic AI-generated patterns |
-| `anti-slop-comment` | Write only code comments that carry information the code and tests cannot |
+| `anti-slop-comment` | Avoid code comments through structure, tests, and lint rules, and write only what those cannot carry |
 | `baseline` | Check Baseline status of web features via Web Platform Status API |
 | `devnavi-init`, `devnavi-stuck`, `devnavi-review`, `devnavi-wrapup` | Pair-programming learning support for code you write yourself: start, get unstuck, review, and wrap up |
 | `rebuild-commits` | Rebuild a branch's commits from the net diff so no commit adds code that a later commit rewrites or removes |
