@@ -1,0 +1,56 @@
+name: Label pull requests by title
+
+# pull_request_target gives PRs from forks a token that can write labels.
+# Never check out or run code from the pull request in this workflow.
+on:
+  pull_request_target:
+    types:
+      - opened
+      - reopened
+      - edited
+
+permissions:
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: pr-label-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Sync the labels that release notes are grouped by
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          TITLE: ${{ github.event.pull_request.title }}
+          PREVIOUS_TITLE: ${{ github.event.changes.title.from }}
+        run: |
+          labels_for() {
+            local pattern='^([a-z]+)(\([^)]*\))?(!)?:'
+            [[ "$1" =~ $pattern ]] || return 0
+            case "${BASH_REMATCH[1]}" in
+              feat) echo enhancement ;;
+              fix) echo bug ;;
+              docs) echo documentation ;;
+              ci) echo ci ;;
+            esac
+            if [[ -n "${BASH_REMATCH[3]}" ]]; then
+              echo breaking-change
+            fi
+          }
+
+          current="$(labels_for "$TITLE")"
+
+          for label in $(labels_for "$PREVIOUS_TITLE"); do
+            if ! grep -Fxq "$label" <<< "$current"; then
+              gh api --method DELETE "repos/${GITHUB_REPOSITORY}/issues/${PR_NUMBER}/labels/${label}" --silent || true
+            fi
+          done
+
+          for label in $current; do
+            gh label create "$label" --repo "$GITHUB_REPOSITORY" 2>/dev/null || true
+            gh api "repos/${GITHUB_REPOSITORY}/issues/${PR_NUMBER}/labels" -f "labels[]=${label}" --silent
+          done
