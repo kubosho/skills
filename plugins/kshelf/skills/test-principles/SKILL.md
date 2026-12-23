@@ -3,11 +3,11 @@ name: test-principles
 description: Write and review behavior-focused automated tests. MUST use when writing or modifying implementation code, and when writing or reviewing tests.
 ---
 
-# Automated Test Principles
+# Automated test principles
 
 HOW to write tests (verification), not WHAT to test (validation). Which behaviors to cover is a human decision.
 
-## Tests Are Part of Implementation
+## Tests are part of implementation
 
 When implementing features or fixing bugs, write tests in the same change. Red → Green → Refactor:
 
@@ -20,7 +20,7 @@ Interleave tests with implementation. Tests bolted on afterward tend to verify w
 
 If the user asks only for implementation without mentioning tests, still write them. Say so briefly: "Adding tests alongside the implementation to keep them behavior-focused."
 
-## Assert the Result, Not the Process
+## Assert the result, not the process
 
 Assert observable behavior, not internal mechanics.
 
@@ -41,7 +41,7 @@ it('fixed $10 discount on $100 item yields $90', () => {
 
 Prefer integration tests when behavior crosses module boundaries. Use unit tests for isolated domain rules. Do not test implementation details in either.
 
-## Name Tests as Mini-Specifications
+## Name tests as mini-specifications
 
 Test names state the scenario and expected result.
 
@@ -58,7 +58,7 @@ test('key without = maps to empty string', () => { ... });
 
 `'handles X'` or `'processes Y'` describes the implementation, not the behavior.
 
-## Make Failures Self-Diagnosing
+## Make failures self-diagnosing
 
 ```typescript
 // Failure says "expected true, received false"
@@ -71,7 +71,7 @@ expect(result).toBe(160);
 
 Reserve `toBeTruthy` for boolean contracts.
 
-## Separate Edge Cases Visually
+## Separate edge cases visually
 
 Group primary behavior and edge cases separately. Boundary tests should be easy to find without scanning the happy path.
 
@@ -82,7 +82,7 @@ Group primary behavior and edge cases separately. Boundary tests should be easy 
 - **Independent**: each test produces the same result regardless of execution order.
 - **Not the only safety net**: complement automated tests with real browser testing, monitoring, and manual QA.
 
-## Review Checklist
+## Review checklist
 
 **Each test:**
 - [ ] Asserts the result, not the process?

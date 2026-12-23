@@ -6,7 +6,7 @@ model: opus
 
 Every line of code must justify its existence. If you cannot explain why a line is necessary for THIS problem in THIS codebase, delete it.
 
-## Start From the Minimal Delta
+## Start from the minimal delta
 
 Before writing, answer three questions:
 
@@ -33,13 +33,13 @@ if (user.age >= 0 && user.age <= 150) { ... }
 
 Also delete indirection that adds nothing: interfaces with only one implementation, wrapper functions that add a name but no logic (`isPositive(x)` vs `x > 0`), configurable parameters for values that never change, and re-exports or shims for removed code.
 
-## Delete Unused Code Completely
+## Delete unused code completely
 
 Remove code that is no longer used. Do not leave it commented out, behind a feature flag, or in a dead branch "just in case". Version control already keeps it.
 
 Do not add backward-compatibility paths for callers or behavior the user has not asked to preserve.
 
-## Handle Errors That Can Actually Occur
+## Handle errors that can actually occur
 
 ```go
 // AI slop: guarding against the impossible
@@ -62,7 +62,7 @@ func process(items []Item) error {
 
 Do not re-validate already-validated inputs, wrap calls that don't throw in try/catch, or null-check values the type system guarantees. In the errors you do handle, include values and context in the message.
 
-## Mirror the Existing Codebase
+## Mirror the existing codebase
 
 Follow the existing style, naming, and error idiom exactly. Do not introduce a "better" pattern that conflicts with the current one. The inconsistency costs readers more than the improvement gains.
 
