@@ -1,5 +1,5 @@
 [tool.bumpversion]
-current_version = "1.2.0"
+current_version = "1.2.1"
 # jj keeps in-progress work in the working copy, which Git reports as dirty.
 allow_dirty = true
 pre_commit_hooks = ["apm pack"]
