@@ -18,20 +18,20 @@ Change only what was asked. Do not "improve" neighboring code, add docstrings to
 
 Solve the problem in front of you, not the problem you imagine arriving next. Add a helper, base class, or indirection only when it removes duplication or pain that already exists.
 
-## Inline One-Use Logic
+## Inline functions with only one call site
 
 ```typescript
-// AI slop: one-use utility extracted "for clarity"
+// AI slop: function with only one call site, extracted "for clarity"
 function isValidAge(age: number): boolean {
   return age >= 0 && age <= 150;
 }
 if (isValidAge(user.age)) { ... }
 
-// Intentional: inline what is used once
+// Intentional: inline at the call site
 if (user.age >= 0 && user.age <= 150) { ... }
 ```
 
-The same rule covers every indirection with a single user: interfaces with only one implementation, wrapper functions that add a name but no logic (`isPositive(x)` vs `x > 0`), configurable parameters for values that never change, and re-exports or shims for removed code. Delete them.
+Also delete indirection that adds nothing: interfaces with only one implementation, wrapper functions that add a name but no logic (`isPositive(x)` vs `x > 0`), configurable parameters for values that never change, and re-exports or shims for removed code.
 
 ## Delete Unused Code Completely
 
