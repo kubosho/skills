@@ -1,4 +1,4 @@
-name: Tag versions
+name: Tag and release versions
 
 on:
   push:
@@ -17,22 +17,43 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Tag versions that have no tag yet
+      - name: Tag new versions and release kshelf
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          create_tag() {
-            local tag="$1"
-            if gh api "repos/${GITHUB_REPOSITORY}/git/ref/tags/${tag}" --silent 2>/dev/null; then
-              echo "${tag} already exists"
-              return
-            fi
-            gh api "repos/${GITHUB_REPOSITORY}/git/refs" \
-              -f ref="refs/tags/${tag}" \
-              -f sha="${GITHUB_SHA}" \
-              --silent
-            echo "Created ${tag} at ${GITHUB_SHA}"
+          tag_exists() {
+            gh api "repos/${GITHUB_REPOSITORY}/git/ref/tags/$1" --silent 2>/dev/null
           }
 
-          create_tag "kshelf-v$(yq '.version' plugins/kshelf/apm.yml)"
-          create_tag "kubosho-skills-v$(yq '.version' apm.yml)"
+          create_tag() {
+            gh api "repos/${GITHUB_REPOSITORY}/git/refs" \
+              -f ref="refs/tags/$1" \
+              -f sha="${GITHUB_SHA}" \
+              --silent
+            echo "Created $1 at ${GITHUB_SHA}"
+          }
+
+          previous_kshelf_tag() {
+            gh api --paginate "repos/${GITHUB_REPOSITORY}/git/matching-refs/tags/kshelf-v" --jq '.[].ref' \
+              | sed 's|^refs/tags/||' \
+              | grep -Fxv "$1" \
+              | sort -V \
+              | tail -n 1
+          }
+
+          kshelf_tag="kshelf-v$(yq '.version' plugins/kshelf/apm.yml)"
+          if tag_exists "$kshelf_tag"; then
+            echo "${kshelf_tag} already exists"
+          else
+            create_tag "$kshelf_tag"
+            # kubosho-skills-v* tags share this repository, so GitHub could pick one as the starting point.
+            gh release create "$kshelf_tag" --verify-tag --generate-notes \
+              --notes-start-tag "$(previous_kshelf_tag "$kshelf_tag")"
+          fi
+
+          marketplace_tag="kubosho-skills-v$(yq '.version' apm.yml)"
+          if tag_exists "$marketplace_tag"; then
+            echo "${marketplace_tag} already exists"
+          else
+            create_tag "$marketplace_tag"
+          fi

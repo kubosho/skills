@@ -1,0 +1,20 @@
+[tool.bumpversion]
+current_version = "1.1.2"
+# jj keeps in-progress work in the working copy, which Git reports as dirty.
+allow_dirty = true
+pre_commit_hooks = ["apm pack"]
+
+[[tool.bumpversion.files]]
+filename = "plugins/kshelf/.claude-plugin/plugin.json"
+search = '"version": "{current_version}"'
+replace = '"version": "{new_version}"'
+
+[[tool.bumpversion.files]]
+filename = "plugins/kshelf/apm.yml"
+search = "version: {current_version}"
+replace = "version: {new_version}"
+
+[[tool.bumpversion.files]]
+filename = "apm.yml"
+search = "      version: {current_version}"
+replace = "      version: {new_version}"
