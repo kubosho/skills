@@ -1,4 +1,4 @@
-# Claude Code Extension Decision Guide
+# Claude Code extension decision guide
 
 How to decide where a new instruction, procedure, or knowledge should live in a Claude Code setup. This document is self-contained: a fresh session with no prior context can read it and arrive at the same decisions. Field-level details (exact frontmatter names, accepted values, numeric limits) are deferred to the References at the end and may evolve.
 

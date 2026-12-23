@@ -14,7 +14,7 @@ This repository is the `kubosho-skills` Claude Code plugin marketplace. Each ski
   - `skills/<skill-name>/SKILL.md` - Skill definition with frontmatter (`name`, `description`)
   - `agents/<agent-name>.md` - Subagent definition
 
-## Adding a New Skill
+## Adding a new skill
 
 1. Create `plugins/kshelf/skills/<skill-name>/SKILL.md` with frontmatter (`name`, `description`) and skill instructions
 2. Add every file of the skill to `includes` in `plugins/kshelf/apm.yml`

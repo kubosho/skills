@@ -4,11 +4,11 @@ description: Check Baseline status of web features using the Web Platform Status
 argument-hint: "<feature name, structured query, or natural language, e.g. 'popover', 'Promise.withResolvers', 'not:firefox', 'Safariで使えないCSS機能'>"
 ---
 
-# Baseline Web Feature Status Skill
+# Baseline web feature status skill
 
 Query the Web Platform Status API to check browser Baseline status of web features.
 
-## Query Building
+## Query building
 
 **Endpoint**: `GET https://api.webstatus.dev/v1/features?q={query}`
 
@@ -31,7 +31,7 @@ Query the Web Platform Status API to check browser Baseline status of web featur
 - **OR**: join with `+OR+`
 - **Negate**: prefix with `-`
 
-### Natural Language Translation
+### Natural language translation
 
 Translate the user's intent into operators. Show the translated query so the user can learn the syntax.
 
@@ -44,7 +44,7 @@ Translate the user's intent into operators. Show the translated query so the use
 | `Safariで使えるけどFirefoxで使えない機能` | `available_on:safari -available_on:firefox` |
 | `dialogかpopoverの対応状況` | `name:dialog+OR+name:popover` |
 
-## Output Format
+## Output format
 
 Adapt to result count: detail for 5 or fewer, summary table for more.
 
