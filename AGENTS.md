@@ -12,7 +12,7 @@ This repository is the `kubosho-skills` Claude Code plugin marketplace. Each ski
   - `.claude-plugin/plugin.json` - Plugin manifest (`name`, `description`, `version`, `author`)
   - `apm.yml` - APM package manifest; `includes` lists every shipped file
   - `skills/<skill-name>/SKILL.md` - Skill definition with frontmatter (`name`, `description`)
-  - `agents/<agent-name>.md` - Subagent definition
+  - `agents/<agent-name>.agent.md` - Subagent definition
 
 ## Adding a new skill
 

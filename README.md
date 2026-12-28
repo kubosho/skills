@@ -57,7 +57,13 @@ git clone https://github.com/kubosho/skills.git
 ln -s /path/to/skills/plugins/kshelf/skills/anti-slop-code ~/.claude/skills/anti-slop-code
 
 # spec-implementation-check calls this subagent
-ln -s /path/to/skills/plugins/kshelf/agents/negative-requirements-reviewer.md ~/.claude/agents/negative-requirements-reviewer.md
+ln -s /path/to/skills/plugins/kshelf/agents/negative-requirements-reviewer.agent.md ~/.claude/agents/negative-requirements-reviewer.md
+```
+
+kshelf 1.3.0 renamed the subagent file from `negative-requirements-reviewer.md` to `negative-requirements-reviewer.agent.md`. If you linked the old file name, `git pull` leaves your link pointing to a file that no longer exists. Run this command to point the link to the new file:
+
+```shell
+ln -sf /path/to/skills/plugins/kshelf/agents/negative-requirements-reviewer.agent.md ~/.claude/agents/negative-requirements-reviewer.md
 ```
 
 ## License
